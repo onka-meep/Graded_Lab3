@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+    <ul id="list"></ul>
+    <div>
+        <input type="text" id="item" />
+        <button id="add">Add</button>
+        <button id="remove">Remove</button>
+    </div>
+
+    <script>
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            const addButton = document.getElementById("add");
+            const removeButton = document.getElementById("remove");
+            const itemInput = document.getElementById("item");
+            const list = document.getElementById("list");
+            
+            const removedItemsDiv = document.createElement("div");
+            const removedCountDiv = document.createElement("div");
+            document.body.appendChild(removedItemsDiv);
+            document.body.appendChild(removedCountDiv);
+           
+            let removedCount = 0;
+
+            //refresh colours
+            function refreshColours() {
+                const items = list.querySelectorAll("li");
+                items.forEach((item, index) => {
+                    item.style.backgroundColor = index % 2 === 0 ? "white" : "yellow";
+                });
+            }
+
+            //add items to list
+            addButton.addEventListener("click", function(){
+                const itemText = itemInput.value.trim();
+                if (itemText.length>0) {
+                    const words = itemText.split(" ");
+                    words.forEach(word => {
+                        if (word.length > 0) {
+                        const listItem = document.createElement("li");
+                        listItem.textContent = word;
+                        list.appendChild(listItem);
+                    }
+                });
+                refreshColours();
+                    
+                }
+                itemInput.value = "";
+            });
+    
+        //remove items from list
+        removeButton.addEventListener("click", function(){
+            const text = itemInput.value.trim().toLowerCase();
+            if (text.length > 0) {
+                
+                const items= list.querySelectorAll("li");
+                
+                for(let i=0; i<items.length; i++) {
+                    if (items[i].textContent.toLowerCase() === text) {
+                        list.removeChild(items[i]);
+
+                        const removedSpan= document.createElement("span");
+                        removedSpan.style.color = "red";
+                        removedSpan.style.fontWeight = "bold";
+                        removedSpan.textContent = text + " ";
+                        removedItems.appendChild(removedSpan);
+                        
+                        removedCount++;
+                        removedCountDiv.style.color="green";
+                        removedCountDiv.textContent = "Total removed: " + removedCount;
+                        break;
+
+                    }
+                }
+                refreshColours();
+            }
+            itemInput.value = "";
+
+        });
+    });
+
+    </script>
+</body>
+</html>
